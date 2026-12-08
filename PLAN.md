@@ -1,6 +1,6 @@
 # Plan: Sistema de Gestión de Proyectos para estudio de arquitectura
 
-## Estado de avance (al 14/10/2026)
+## Estado de avance (al 13/11/2026)
 
 | # | Sección | Estado |
 |---|---|---|
@@ -10,17 +10,24 @@
 | 4 | Obras y equipo | ✅ Hecho: lista con filtros, alta/edición, ficha con pestañas (resumen, equipo, hitos, actividad) |
 | 4b | Proyectos, menú nuevo y plantillas de tareas | ✅ Hecho: menú Dashboard · Proyectos · Obras · Documentos · Equipo · Miembros · Clientes · Plantillas. Cada obra es de tipo *Proyecto* u *Obra* (se elige al crearla; códigos PR-/OB-). Plantillas de tareas con incidencia (suman 100%); al aplicarlas se copian a la pestaña *Tareas* y el avance sale de incidencia × avance de cada tarea. |
 | 5 | Documentos (archivos, versiones, papelera) | ✅ Hecho: 10 tipos con datos propios, 3 niveles de acceso, versiones con huella, circuito de planos, vista previa de PDF/fotos/planillas, papelera. Diseño en `docs/SECCION-5-DOCUMENTOS.md` |
-| 6 | Notificaciones (sistema, email, WhatsApp) | ⏸️ En pausa: avisos de hitos por WhatsApp analizados (ver «Temas en pausa»). El email del servidor tampoco está configurado. |
+| 6 | Notificaciones (sistema, email, WhatsApp) | 🔨 Avisos dentro de SOPHIA (campana) hechos con Adquisiciones. En pausa: avisos de hitos por WhatsApp analizados (ver «Temas en pausa»). El email del servidor tampoco está configurado. |
 | 7 | Aprobaciones (gastos, decisiones y cambios) | ⏳ Pendiente |
 | 8 | Comunicados (avisos al grupo y a clientes) | ⏳ Pendiente |
 | 9 | Portal del cliente | ⏳ Pendiente. Hay una maqueta interactiva para mostrar: `demo/portal-cliente-demo.html` |
 | 10 | Pruebas automáticas y datos demo | ✅ Datos demo (`manage.py cargar_demo`) y pruebas automáticas en `tests/` (pytest). |
-| 11 | Gestión de Adquisiciones (pedidos de materiales, contrataciones y presupuestos) | 📝 En diseño (ver abajo). Reemplaza el tablero de Trello |
+| 11 | Gestión de Adquisiciones (pedidos de materiales, contrataciones y presupuestos) | 🔨 Etapa 1 hecha (13/11/2026): pedidos, circuito, cotizaciones, autorización DIR, entregas parciales, avisos, importar Trello. Falta etapa 3: proveedores y cuentas corrientes |
 | 12 | Informes diarios de Dirección Técnica | ✅ Hecho (09/11/2026). Falta el informe semanal para el cliente |
+| 13 | Time Report (carga de horas, feriados, pedidos de habilitación, reportes, tipos de tarea editables) | ✅ Hecho. DIR ve el del equipo; jornada automática con ausencias para la Asistente de Dirección |
+| 14 | Dashboard de DIR | ✅ Hecho (11/11/2026). Opcional: presupuesto de horas por proyecto |
+| 15 | Asistente de Dirección, Legajos del personal y Agenda (sincronizada con Clientes) | ✅ Hecho (12/11/2026) |
+| 16 | Ayuda (videos y preguntas frecuentes) | ✅ Hecho: 3 videos (Time Report, crear proyecto, avance y tareas) |
+| 17 | Importar proyectos y clientes desde Excel | ✅ Hecho |
+| 18 | Publicación en el VPS (sophia.saezsanchez.com.ar, HTTPS, respaldo diario) | ✅ Hecho |
+| 19 | Preguntale a SOPHIA (asistente que responde consultas sobre los datos; después por WhatsApp) | 📝 En diseño (ver abajo) |
 
 ## Módulos en diseño
 
-### 11 · Gestión de Adquisiciones — recomendado: dentro de SOPHIA (falta la decisión de Pablo)
+### 11 · Gestión de Adquisiciones — se hace dentro de SOPHIA (decidido por Pablo el 13/11/2026)
 Usa lo que ya existe: proyectos y obras, equipos y responsables, permisos de montos, documentos y registro de actividad.
 
 **Qué se pide:** materiales, contrataciones profesionales y presupuestos de contratistas, siempre de una obra o un
@@ -41,9 +48,36 @@ adjuntos e historial; autorización de DIR con botón y comentario.
 **Etapas:** 1) pedidos y circuito de estados; 2) cotizaciones, órdenes de compra con montos y autorización DIR;
 3) proveedores y cuenta.
 
-**Falta definir:** quién es la Asistente de Compras y su área; quién ve los montos (¿el DT ve los de su pedido?);
-una o varias cotizaciones por pedido; qué pasa si DIR rechaza; recepción parcial; quién registra los pagos;
-si se migran los pedidos abiertos de Trello.
+**Definido con Pablo (13/11/2026):**
+- Los DT cargan los pedidos desde la obra; **Gestión de Compras (Julieta)** hace el seguimiento y el resto del proceso.
+- El DT **ve los montos de sus pedidos**.
+- Si DIR no autoriza, **elige**: «Devolver para corregir» (vuelve a Compras con comentario y se reenvía) o
+  «Rechazar definitivo» (se cierra y el DT recibe el motivo). El comentario es obligatorio en los dos casos.
+- Maqueta aprobada (13/11/2026): pantalla «Mis pendientes» de Compras, tablero, carga desde el celular, ficha,
+  autorización de DIR y circuito con avisos.
+- **Hasta 3 cotizaciones** por pedido. **Se migra todo lo de Trello** a SOPHIA.
+
+**Quién mueve cada estado y a quién avisa** (solo se avanza al paso siguiente; nada se compra sin DIR; cada cambio
+queda en el historial). El aviso es la campana de SOPHIA y «Mis pendientes»; más adelante email o WhatsApp.
+| Estado | Lo mueve (botón) | Carga | Avisa a |
+|---|---|---|---|
+| 1 Recepción de pedido | DT («Enviar pedido») | tipo, ítems, para cuándo, urgencia, nota, fotos | Julieta |
+| 2 Solicitud de cotización | Julieta («Pedir cotizaciones») | proveedores consultados (de la Agenda) | DT |
+| 3 Orden de compra | Julieta («Armar orden de compra») | hasta 3 cotizaciones con monto y PDF; elige una | — |
+| 4 Autorización DIR | DIR (Autorizar / Devolver / Rechazar) | comentario si devuelve o rechaza | Autorizar: Julieta y DT · Devolver: Julieta (vuelve a 3) · Rechazar: Julieta y DT |
+| 5 Facturación | Julieta («Factura recibida») | factura PDF y número | — |
+| 6 Compra | Julieta («Pagado») | fecha y forma de pago | DT |
+| 7 Logística y entrega | Julieta («Confirmar entrega») | fecha, hora y quién lleva | DT (y el día de la entrega) |
+| 8 Recepción en obra | DT («Recibido») | completo o con faltantes, nota, foto del remito | Julieta (y DIR si falta algo) |
+Pedidos de proyecto: Responsable carga con presupuesto → DIR → Julieta arma la OC.
+
+- **Entrega parcial:** el pedido queda abierto en «Recepción en obra» hasta que se completa.
+- **Pagos (etapa 3):** los gestionan **Julieta y Rubén** (Gestión de Compras). Las facturas van a un listado de
+  **cuentas corrientes** por proveedor y se van pagando según disponibilidad y prioridad: efectivo, cheque,
+  transferencia, y **pagos parciales** en servicios profesionales, que dependen de las entregas. El paso «Compra» del
+  circuito confirma la compra al proveedor; el pago se sigue en la cuenta corriente.
+
+**Falta:** el archivo JSON exportado del tablero de Trello para migrarlo.
 
 ### 12 · Informes diarios de Dirección Técnica
 **Quién y cuándo:** el DT de la obra, desde SOPHIA (normalmente en el celular, en la obra). Uno por obra y por día,
@@ -69,6 +103,36 @@ trabajados y perdidos por lluvia, personal por gremio en el tiempo, avance día 
 **Definido con Pablo:** lo carga solo el DT; clima sol o lluvia (con lluvia se pregunta si se pudo trabajar); la
 lista de gremios la editan los DT y Coordinación de Obras; la nota de pedido es texto más foto de la hoja del libro.
 Hasta 20 fotos por informe; el aviso de «sin informe» sale solo los días hábiles.
+
+### 19 · Preguntale a SOPHIA — pedido por Pablo el 13/11/2026
+**Qué es:** un asistente al que DIR le pregunta con sus palabras y responde con los datos del sistema.
+Ej.: «¿cuántas horas lleva el proyecto Pérez?», «¿qué obras no mandaron informe esta semana?», «¿a quién se le vence
+el contrato?». Por ahora solo consultas; nada de informes programados.
+
+**Cómo funciona:** SOPHIA llama a Claude (API de Anthropic, modelo `claude-opus-5-5`, esfuerzo bajo) con un juego de
+**herramientas de solo lectura** escritas en Django. Claude elige cuáles usar, SOPHIA las ejecuta **con los permisos
+del usuario que pregunta** y Claude redacta la respuesta. No hay acceso libre a la base ni SQL: solo esas consultas.
+
+**Herramientas previstas:** buscar obras/proyectos (estado, etapa, avance, plazo, responsables); detalle de una obra
+(tareas, hitos, historial de avance, certificados si puede ver montos); horas (por persona, proyecto, tipo y fechas);
+informes diarios (por obra y fechas: clima, días perdidos, gremios); legajos (qué falta y qué vence — nunca el
+contenido de los archivos); agenda (buscar un contacto); resumen del tablero de DIR.
+
+**Etapas:**
+1. Cuadro «Preguntale a SOPHIA» en el Dashboard de DIR (web y celular). Sirve para probar y ajustar las respuestas.
+2. Por WhatsApp con Kapso: Pablo escribe al número de SOPHIA y recibe la respuesta. Como la conversación la empieza
+   él, no hace falta plantilla aprobada por Meta. Solo responde a números autorizados (el de DIR).
+3. Opcional: habilitarlo a Coordinación con sus permisos.
+
+**Reglas:** solo lee; respeta permisos (montos solo a quien los ve); cada pregunta queda en el registro de actividad;
+la clave de Anthropic va solo en el `.env` del VPS; los datos consultados viajan a Anthropic para armar la respuesta
+(los archivos de legajos no se mandan).
+
+**Costo estimado:** unos US$ 0,05 a 0,10 por pregunta → con 10 preguntas por día hábil, unos US$ 10 a 20 por mes.
+Kapso: plan gratis (2.000 mensajes/mes).
+
+**Falta de Pablo:** crear la cuenta en console.anthropic.com con medio de pago y generar la clave (la carga él en el
+servidor; nunca por chat); para la etapa 2, la cuenta de Kapso y el número de WhatsApp.
 
 ## Temas en pausa (para retomar)
 
