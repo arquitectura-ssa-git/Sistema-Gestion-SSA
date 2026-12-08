@@ -627,3 +627,27 @@ a.dir-kpi:hover { border-color: #9c9b95; color: inherit; }
 .panel-dir .btn-autorizar:hover { background: #FFFFFF; color: #121212; }
 .panel-dir .btn-outline-light { color: #F4F3EF; border-color: #F4F3EF; }
 .panel-dir .form-label, .panel-dir label { color: #F4F3EF; opacity: .85; }
+
+/* Color de destaque: Pantone 14-4812 TCX Aqua Splash (#85CED1). Siempre como fondo con texto negro, o como línea
+   o letra sobre el negro del menú; nunca como letra sobre fondo claro. Pocos toques por pantalla: lo seleccionado,
+   lo que espera una decisión y un dato por gráfico. */
+:root { --ssa-aqua: #85ced1; --ssa-aqua-hover: #9fd9db; }
+.app-menu a.activo { background: var(--ssa-aqua); color: var(--ssa-negro); font-weight: 500; border-bottom-color: transparent;
+  border-radius: .6rem; margin: .25rem -.9rem; padding-left: .9rem; padding-right: .9rem; }
+.app-menu a.activo:hover { color: var(--ssa-negro); }
+.app-menu a.activo .menu-num { color: var(--ssa-negro); }
+.btn-seleccion { background: var(--ssa-aqua); border-color: var(--ssa-aqua); color: var(--ssa-negro); font-weight: 500; }
+.btn-seleccion:hover, .btn-seleccion:focus-visible { background: var(--ssa-aqua-hover); border-color: var(--ssa-aqua-hover); color: var(--ssa-negro); }
+.nav-tabs .nav-link.active { border-bottom: 3px solid var(--ssa-aqua); }
+.badge-aviso { background: var(--ssa-aqua); color: var(--ssa-negro); }
+.dir-etiqueta.urgente { background: var(--ssa-aqua); color: var(--ssa-negro); font-weight: 600; }
+.dir-leyenda.extra, .dir-columna .extra { background: var(--ssa-aqua); }
+.dir-relleno.destaque { background: var(--ssa-aqua); }
+.dir-relleno.destaque.atrasada { background: var(--ssa-negro); }
+.tabla-equipo .sin-cargar { background: var(--ssa-aqua); border-color: var(--ssa-aqua); color: var(--ssa-negro); }
+.opcion-clima input:checked + span { background: var(--ssa-aqua); border-color: var(--ssa-aqua); color: var(--ssa-negro); font-weight: 600; }
+.opciones-pildora .pildora-opcion:has(input:checked) { background: var(--ssa-aqua); border-color: var(--ssa-aqua); color: var(--ssa-negro); }
+.tablero-columna.columna-dir { background: var(--ssa-aqua); border-color: var(--ssa-aqua); }
+.cuenta-dir { background: var(--ssa-aqua); color: var(--ssa-negro); }
+.pendiente-cuadro.fuerte { border-color: var(--ssa-aqua); box-shadow: inset 0 -4px 0 var(--ssa-aqua); }
+.dir-kpi-nota.fuerte.destaque { display: inline-block; align-self: flex-start; background: var(--ssa-aqua); border-radius: 999px; padding: .05rem .55rem; }

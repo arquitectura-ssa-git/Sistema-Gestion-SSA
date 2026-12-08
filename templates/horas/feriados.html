@@ -7,7 +7,7 @@
     <h1>Feriados {{ anio }}</h1>
     <div class="small text-muted">En los feriados que aplican, la jornada de cada persona se computa sola y lo que carguen va como extra.</div>
   </div>
-  <div class="d-flex gap-2">{% for a in anios %}<a href="?anio={{ a }}" class="btn {% if a == anio %}btn-dark{% else %}btn-outline-secondary{% endif %}">{{ a }}</a>{% endfor %}</div>
+  <div class="d-flex gap-2">{% for a in anios %}<a href="?anio={{ a }}" class="btn {% if a == anio %}btn-seleccion{% else %}btn-outline-secondary{% endif %}">{{ a }}</a>{% endfor %}</div>
 </div>
 <div class="row g-4">
   <div class="col-xl-8">

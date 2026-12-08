@@ -34,7 +34,7 @@
     <span class="dir-kpi-titulo">Time Report hoy</span>
     {% if dir_habil %}
     <span class="dir-kpi-valor">{{ kpi.tr_cargaron }}<small> / {{ kpi.tr_esperados }}</small></span>
-    <span class="dir-kpi-nota{% if atencion.sin_tr %} fuerte{% endif %}">{% if atencion.sin_tr %}{{ atencion.sin_tr|length }} sin cargar{% else %}cargaron todos{% endif %}</span>
+    <span class="dir-kpi-nota{% if atencion.sin_tr %} fuerte destaque{% endif %}">{% if atencion.sin_tr %}{{ atencion.sin_tr|length }} sin cargar{% else %}cargaron todos{% endif %}</span>
     {% else %}
     <span class="dir-kpi-valor">—</span><span class="dir-kpi-nota">hoy no es día hábil</span>
     {% endif %}
@@ -164,7 +164,7 @@
           <a href="{% url 'obras:detalle' f.obra.pk %}" class="fw-semibold text-decoration-none">{{ f.obra.nombre }}</a>
           <span class="small{% if f.atrasada %} fw-semibold{% else %} text-muted{% endif %}">{{ f.estado }}</span>
         </div>
-        <div class="dir-pista"><div class="dir-relleno" style="width: {{ f.obra.avance }}%"></div>{% if f.plazo is not None %}<div class="dir-marca" style="left: calc({{ f.plazo }}% - 1px)" aria-hidden="true"></div>{% endif %}</div>
+        <div class="dir-pista"><div class="dir-relleno destaque{% if f.atrasada %} atrasada{% endif %}" style="width: {{ f.obra.avance }}%"></div>{% if f.plazo is not None %}<div class="dir-marca" style="left: calc({{ f.plazo }}% - 1px)" aria-hidden="true"></div>{% endif %}</div>
         <div class="d-flex justify-content-between small text-muted"><span>Avance {{ f.obra.avance }}%{% if f.plazo is not None %} · plazo {{ f.plazo }}%{% endif %}</span><span>{% if f.obra.fecha_inicio %}{{ f.obra.fecha_inicio|date:"M Y" }} → {{ f.obra.fecha_fin_estimada|date:"M Y"|default:"?" }}{% else %}<a href="{% url 'obras:editar' f.obra.pk %}">Cargar fechas</a>{% endif %}</span></div>
       </div>
       {% empty %}
